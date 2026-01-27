@@ -9,7 +9,7 @@ In this sample, I leveraged Python to extrapolate and compere a subset of claims
  
 
 
-# Explination of the Py Code
+# Py Code Explained
 
 **Importing Libraries**
 
