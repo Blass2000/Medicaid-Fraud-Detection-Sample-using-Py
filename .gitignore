@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+modern/synthetic_claims.csv
+modern/provider_scores.csv

@@ -1,59 +1,101 @@
-# Medicaid-Fraud-Detection-Sample-using-Python Script
-Sample Fraud detection scrip using Py
+# Medicaid Fraud Intelligence Platform
 
-Medicaid fraud in the United States represents a significant and pervasive challenge to the healthcare system, diverting billions of dollars each year from vulnerable populations who depend on this critical safety net. As a federally and state-funded program, Medicaid provides health insurance to low-income individuals and families, making it an essential component of America’s health care structure. However, its broad reach and complex funding mechanisms also make it a prime target for fraud.
+**Python · Unsupervised learning · Investigative analytics**
 
-This type of fraud can occur at multiple levels, including providers submitting false claims, patients misrepresenting eligibility, and even organized crime groups exploiting systemic vulnerabilities. The consequences are profound, not only in terms of financial loss but also in undermining the integrity of a program that millions rely on for basic medical services. I have worked developing reports and building out a fraud dection system for a major healthcare company and there are many ways to tackle fraud. Our goal as technologists and those whom are in this industry is to shed light on the critical importance of safeguarding these funds and ensuring they serve their intended purpose: to assist the nation’s most economically disadvantaged citizens in receiving proper health care. Here is an example of how this can be done- - 
+A research portfolio project by Waynewright Solomon, demonstrating how healthcare utilization data can be transformed into interpretable anomaly signals and a human-led investigation queue.
 
-In this sample, I leveraged Python to extrapolate and compere a subset of claims data, created compative clusters and generated easily digested in vizualizatoins. Included in this public sample is the code. Enjoy !
- 
+> Research demonstration only. The modern demo uses entirely synthetic claims and fictional providers. An anomaly score is not a probability of fraud, a verified finding, or a basis for adverse action.
 
+## Explore the project
 
-# Py Code Explained
+| Original research | Modernized demonstration |
+|---|---|
+| [Original PCA & K-Means notebook](PCA_%26_KMC_final.ipynb) | [Interactive investigation dashboard (HTML)](index.html) |
+| [Original project documentation](LEGACY_README.md) | [Modern analytical notebook](Modern_Analysis.ipynb) |
+| Member-level utilization segmentation | Provider-level scoring and evidence review |
 
-**Importing Libraries**
+The dashboard is a standalone HTML file: download it from GitHub and open it in a browser, or run the local server below. It does not need an API key, external CDN or backend.
 
-What is up here?: This step involves loading necessary Python libraries that will be used throughout the notebook. These libraries include pandas for data manipulation, matplotlib and seaborn for data visualization, and sklearn for machine learning tasks. (Numpu, Statsmodel and Pandas were leveraged)
+## Results at a glance
 
-**Loading the Data**
+The original notebook recorded 52,193 claim lines, 9,263 member records, three behavioral clusters, and 82.01% explained PCA variance. These are historical notebook outputs, not verified fraud outcomes.
 
-What is up here?: In this step, the data which contains Medicaid billing information is loaded into a DataFrame (a tabular data structure in pandas). This step is crucial for accessing and manipulating the data in subsequent steps. LOL! by the way , I am fully aware that claims data is not this sweet and simple but, this is just an example. 
+The modern seeded simulation (seed 42) produces:
 
-**Data Preprocessing**
+| Candidate claims | Fictional providers | Reference providers | PCA variance |
+|:---:|:---:|:---:|:---:|
+| **15,690** | **72** | **90** | **79.95%** |
 
-This step cleans and prepares the data for analysis. It may involve handling missing values, encoding categorical variables, and selecting relevant features (columns) that are necessary for the analysis.
+Seven of eight injected patterns appear in the top ten ranked providers (70% precision@10 in this artificial experiment). Eleven providers receive high priority under the illustrative scoring thresholds. These are simulation metrics only, not real-world effectiveness estimates.
 
-**Exploratory Data Analysis (EDA)**
+## Analytics workflow
 
-What is up here?: EDA is conducted to understand the data better. This involves generating summary statistics, and creating visualizations like histograms or scatter plots to observe distributions and relationships in the data.
+```mermaid
+flowchart LR
+    A["Synthetic reference<br/>and candidate claims"] --> B["Provider feature<br/>aggregation"]
+    B --> C["Standardization<br/>reference fit"]
+    C --> D["PCA + K-Means<br/>centroid distance"]
+    C --> E["Isolation Forest<br/>anomaly score"]
+    D --> F["Reference-relative<br/>balanced score"]
+    E --> F
+    F --> G["Evidence &<br/>investigation queue"]
+    G --> H["Human review"]
+    classDef stage fill:#e7f4f2,stroke:#207c78,color:#123b40
+    class D,E,F,G stage
+```
 
-**Applying Principal Component Analysis (PCA)**
+- **Feature engineering:** claims per member, mean simulated payment, same-day repeat share, and procedure category shares.
+- **Consistent fitting:** the scaler, PCA, K-Means and Isolation Forest are trained only on separate reference providers and reused for candidate scoring.
+- **Interpretability:** standardized feature deviations, centroid and isolation percentiles, cluster visualization, and evidence summary.
+- **Review:** search and filter cases, inspect underlying aggregates, record a local session disposition and export the filtered queue.
+- **Evaluation:** the synthetic generator's injected-pattern labels are used only for aggregate simulation evaluation, never for model fitting or scoring.
 
-PCA is a dimensionality reduction technique used here to reduce the number of variables in the data by transforming them into a new set of variables (principal components) that summarize the original variables. This step helps in simplifying the dataset while retaining essential information. I know, I know.... pull out your old Statistics book from High Schoolc (insert eye roll).
+## Run locally
 
+Python 3.10+ recommended.
 
-**Clustering with K-Means**
+```bash
+python -m venv .venv
+# macOS / Linux
+source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python -m modern.build
+python -m http.server 8000
+```
 
-What is up here?: After reducing dimensionality, K-Means Clustering is applied. This is an unsupervised machine learning algorithm that partitions the data into clusters (groups) based on similarity. In the context of fraud detection, these clusters might help identify patterns or anomalies indicative of fraudulent activities.
+Open http://localhost:8000. The build writes synthetic claim lines and provider scores to `modern/` and regenerates `index.html`. The CSV files are generated rather than maintained manually. The prebuilt HTML can be used without Python.
 
-**Analyzing Clusters**
+To use the modern notebook, optionally install `jupyter matplotlib` and start Jupyter from the repository root.
 
-What is up here?: This step involves examining the characteristics of each cluster formed by K-Means. The analysis might look for unusual patterns or outliers in clusters that could suggest fraudulent behavior.
+## Repository structure
 
-**Visualization of Clusters**
+```text
+PCA_&_KMC_final.ipynb     Original notebook (unchanged)
+LEGACY_README.md          Original documentation (unchanged copy)
+Modern_Analysis.ipynb    New reproducible analytic walkthrough
+modern/engine.py         Synthetic generator and analytical pipeline
+modern/build.py          CSV and standalone dashboard builder
+modern/dashboard.template.html  Frontend source
+index.html                Generated interactive dashboard
+tests/test_engine.py      Reproducibility and analytical checks
+```
 
-What is up here?: The final clusters are visualized using plots. Visualizations can help in intuitively understanding the structure of the data and the distribution of the clusters. This is helpful for presenting findings to stakeholders who may not be familiar with technical details.
+## Responsible use and limitations
 
-![image](https://github.com/Blass2000/Medicaid-Fraud-Detection-Sample-using-Py/assets/89789502/b60a18dc-16c7-4689-a71a-58a95f05a485)
+- Scores are relative reference percentiles with equal weighting, not calibrated fraud probabilities. Priority bands are demonstration thresholds.
+- Reference and candidate populations are synthetic; no independent real-world validation, claims adjudication or clinical appropriateness assessment has been performed. Simulated patterns are intentionally simple.
+- PCA may discard useful information; cluster assumptions and sensitivity to provider specialization require testing. The simulation does not implement real peer group adjustments, longitudinal analysis or network detection.
+- The deterministic evidence summary is not an LLM or autonomous agent. Review dispositions persist only for the current browser session; the CSV export can capture them.
+- The original notebook is preserved for historical context. Its saved claim-level outputs should be checked for appropriate data provenance and de-identification before broader promotion.
+- A production implementation would require authorized data access, privacy and security controls, independent evaluation, peer group calibration, monitoring, audit trails and investigator oversight.
 
+## Future roadmap
 
+1. Specialty-aware peer cohorts and longitudinal change detection.
+2. Provider/member graph analytics and validated billing controls.
+3. Evidence-retrieval and reporting agents with source citations and human approval.
+4. Offline evaluation against adjudicated cases; monitored release gates and case-management integration.
 
-![image](https://github.com/Blass2000/Medicaid-Fraud-Detection-Sample-using-Py/assets/89789502/b0702d0c-ff02-4f44-9083-0da08d3beb78)
-
-
-
-**Conclusion and Next Steps**
-
-The visualization show how individual data points are grouped together into clusters. Each cluster represents a group of data points that are similar to each other based on the chosen features and distance metrics. The visualization can show the density of the clusters (how tightly grouped the points are) and the spread (how far the clusters extend). High-density clusters with tight grouping can indicate strong patterns, whereas sparse clusters might suggest variability or less confidence in the patterns Outliers, or data points that do not fit well into any cluster, can be visually identified. These are often displayed as points that are distant from all cluster centers.
-
-The notebook concludes with a summary of findings and recommendations for further analysis or operational steps to address Medicaid fraud. This notebook serves as a practical example of how data science techniques can be employed to address significant issues like Medicaid fraud, using real data and machine learning methods to uncover potentially fraudulent patterns.
+**Author:** Waynewright Solomon · Healthcare analytics and enterprise AI delivery
